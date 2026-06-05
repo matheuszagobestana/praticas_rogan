@@ -246,9 +246,49 @@ function MyModal() {
     </>
   )
 }
+
+### Exemplo com BackdropModal (legado)
+
+O `BackdropModal` é o componente de modal construído sobre o Modal do MUI, ainda amplamente utilizado no projeto. Também usa o `useDialogController` para controle via Redux.
+
+```tsx
+import BackdropModal from '@/components/BackdropModal/index'
+import { useDialogController } from '@/store/features/dialog'
+import { Button } from '@/components/ui/button'
+
+function MyModal() {
+  const { open, closeDialog, openDialog, data } = useDialogController<{ id: number }>('myModal')
+
+  return (
+    <>
+      <Button onClick={() => openDialog({ id: 1 })}>Abrir Modal</Button>
+
+      <BackdropModal
+        open={open}
+        onClose={closeDialog}
+        header="Título do Modal"
+        width={600}
+      >
+        <div className="p-4 space-y-4">
+          <p>Conteúdo do modal. ID: {data?.id}</p>
+          <div className="flex justify-end gap-2">
+            <Button variant="outline" onClick={closeDialog}>
+              Cancelar
+            </Button>
+            <Button onClick={() => { /* ação */ }}>
+              Confirmar
+            </Button>
+          </div>
+        </div>
+      </BackdropModal>
+    </>
+  )
+}
 ```
 
 ---
+
+
 
 ## 6. Feedback com `communicationBox`
 
